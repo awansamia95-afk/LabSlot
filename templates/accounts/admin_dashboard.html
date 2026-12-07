@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LabSlot - Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .navbar {
+            background: #123b63 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark px-4">
+    <a class="navbar-brand fw-bold" href="/">LabSlot Admin</a>
+    <a href="{% url 'logout' %}" class="btn btn-light">Logout</a>
+</nav>
+
+<div class="container mt-5">
+
+    <h2>Welcome, {{ request.user.username }}!</h2>
+
+    <p class="text-muted">Administrator Dashboard</p>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card dashboard-card shadow p-4 h-100">
+
+                <h5>Manage Resources</h5>
+
+                <p>
+                    Add, edit and manage laboratories and equipment.
+                </p>
+
+                <a href="{% url 'admin:resources_resource_changelist' %}"
+                   class="btn btn-primary">
+
+                    Manage Resources
+
+                </a>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-3">
+            <div class="card dashboard-card shadow p-4 h-100">
+
+                <h5>Manage Bookings</h5>
+
+                <p>
+                    View student booking requests and approve or reject them.
+                    Confirm resource returns.
+                </p>
+
+                <a href="{% url 'admin:bookings_booking_changelist' %}"
+                   class="btn btn-primary">
+
+                    Manage Bookings
+
+                </a>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-3">
+            <div class="card dashboard-card shadow p-4 h-100">
+
+                <h5>Manage Notifications</h5>
+
+                <p>
+                    View and manage notifications sent to students.
+                </p>
+
+                <a href="{% url 'admin:notifications_notification_changelist' %}"
+                   class="btn btn-primary">
+
+                    Manage Notifications
+
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
