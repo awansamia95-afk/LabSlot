@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings - LabSlot</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">My Bookings</h2>
+
+    {% for booking in bookings %}
+
+        <div class="card shadow-sm p-3 mb-3">
+
+            <h5>{{ booking.resource.name }}</h5>
+
+            <p>Location: {{ booking.resource.location }}</p>
+
+            <p>Start: {{ booking.start_time }}</p>
+
+            <p>End: {{ booking.end_time }}</p>
+
+            <p>
+                Status:
+
+                {% if booking.status == 'APPROVED' %}
+                    <span class="badge bg-success">Approved</span>
+
+                {% elif booking.status == 'REJECTED' %}
+                    <span class="badge bg-danger">Rejected</span>
+
+                {% elif booking.status == 'CANCELLED' %}
+                    <span class="badge bg-secondary">Cancelled</span>
+
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </p>
+
+            <hr>
+
+            <h6>Resource Return</h6>
+
+            {% if booking.returned %}
+
+                <span class="badge bg-success">
+                    Resource Returned Successfully
+                </span>
+
+                <p class="text-muted mt-2">
+                    Returned at: {{ booking.returned_at }}
+                </p>
+
+            {% elif booking.return_requested %}
+
+                <span class="badge bg-warning text-dark">
+                    Return Request Pending Admin Approval
+                </span>
+
+            {% elif booking.status == 'APPROVED' %}
+
+                <form method="POST"
+                      action="{% url 'request_resource_return' booking.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-success">
+                        Return Resource
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <span class="text-muted">
+                    Return option will be available after approval.
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-info">
+            You have not made any bookings yet.
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'resource_list' %}" class="btn btn-primary">
+        Browse Resources
+    </a>
+
+    <a href="{% url 'student_dashboard' %}" class="btn btn-secondary">
+        Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
